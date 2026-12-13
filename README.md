@@ -183,7 +183,7 @@ Per-board reference notes live in **[docs/boards/](docs/boards/)**; the support 
 | **Linux** (Ubuntu / Debian / Fedora / Arch) | ✅ Implemented via `upload.py` + `adafruit-nrfutil` (untested in this revision) | ✅ Implemented via `usb_gdbstub_bridge.py` (untested) |
 | **macOS** (Intel + Apple Silicon) | ✅ Implemented via `upload.py` + `adafruit-nrfutil` (untested) | ✅ Implemented via `usb_gdbstub_bridge.py` (untested) |
 
-Linux/macOS setup: `pip3 install --user adafruit-nrfutil`, then (Linux only) install the shipped udev rules — see **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)**.
+For Linux and macOS, Boards Manager installs the Adafruit nrfutil source distribution. Serial DFU uses the `adafruit-nrfutil` command on your PATH. Install it with `pip3 install --user adafruit-nrfutil` and check `adafruit-nrfutil --help` before uploading. On Linux, also install the shipped udev rules. See **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)**.
 
 ## ⚙️ Capabilities & honest limits
 
