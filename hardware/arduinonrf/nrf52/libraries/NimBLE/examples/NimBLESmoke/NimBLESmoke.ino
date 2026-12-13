@@ -1,6 +1,5 @@
-// NimBLESmoke.ino - sanity-check NimBLE library wiring.
-// Without vendored sources, prints NIMBLE_NOT_VENDORED. After M1 lands it
-// prints NIMBLE_OK and the device's public BLE address.
+// Inspect begin(), address and advertising status over Serial.
+// Use a BLE scanner to verify advertising on hardware.
 #include <NimBLE.h>
 
 namespace {
