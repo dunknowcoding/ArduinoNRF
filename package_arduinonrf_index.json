@@ -9,12 +9,12 @@
         {
           "name": "ArduinoNRF",
           "architecture": "nrf52",
-          "version": "0.4.2",
+          "version": "0.4.3",
           "category": "Contributed",
-          "url": "https://github.com/dunknowcoding/ArduinoNRF/releases/download/v0.4.2/arduinonrf-0.4.2.zip",
-          "archiveFileName": "arduinonrf-0.4.2.zip",
-          "checksum": "SHA-256:372e71c6ac5128f0b276feaccd35222792def498dc399a1aa35644c2cc1553de",
-          "size": "7059985",
+          "url": "https://github.com/dunknowcoding/ArduinoNRF/releases/download/v0.4.3/arduinonrf-0.4.3.zip",
+          "archiveFileName": "arduinonrf-0.4.3.zip",
+          "checksum": "SHA-256:239659ff94954a967b0716db757db9b91f737546d904e0c24924dae1877ddca3",
+          "size": "6982224",
           "boards": [
             {
               "name": "AliExpress ProMicro nRF52840"
@@ -85,6 +85,48 @@
               "archiveFileName": "adafruit-nrfutil-0.5.3.post17-win.zip",
               "checksum": "SHA-256:ce01874ecd6cf0c2755a87dcb7e9029fc097e318d1f8ab9195d4a6838dd347cb",
               "size": "7617434"
+            },
+            {
+              "host": "x86_64-pc-linux-gnu",
+              "url": "https://github.com/adafruit/Adafruit_nRF52_nrfutil/archive/refs/tags/0.5.3.post17.tar.gz",
+              "archiveFileName": "adafruit-nrfutil-0.5.3.post17-source.tar.gz",
+              "checksum": "SHA-256:ce985099b797a8739dc59eb573c9c2d29d74af8a2126bdc3f166fd6844b5d701",
+              "size": "390496"
+            },
+            {
+              "host": "i686-pc-linux-gnu",
+              "url": "https://github.com/adafruit/Adafruit_nRF52_nrfutil/archive/refs/tags/0.5.3.post17.tar.gz",
+              "archiveFileName": "adafruit-nrfutil-0.5.3.post17-source.tar.gz",
+              "checksum": "SHA-256:ce985099b797a8739dc59eb573c9c2d29d74af8a2126bdc3f166fd6844b5d701",
+              "size": "390496"
+            },
+            {
+              "host": "arm-linux-gnueabihf",
+              "url": "https://github.com/adafruit/Adafruit_nRF52_nrfutil/archive/refs/tags/0.5.3.post17.tar.gz",
+              "archiveFileName": "adafruit-nrfutil-0.5.3.post17-source.tar.gz",
+              "checksum": "SHA-256:ce985099b797a8739dc59eb573c9c2d29d74af8a2126bdc3f166fd6844b5d701",
+              "size": "390496"
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://github.com/adafruit/Adafruit_nRF52_nrfutil/archive/refs/tags/0.5.3.post17.tar.gz",
+              "archiveFileName": "adafruit-nrfutil-0.5.3.post17-source.tar.gz",
+              "checksum": "SHA-256:ce985099b797a8739dc59eb573c9c2d29d74af8a2126bdc3f166fd6844b5d701",
+              "size": "390496"
+            },
+            {
+              "host": "x86_64-apple-darwin",
+              "url": "https://github.com/adafruit/Adafruit_nRF52_nrfutil/archive/refs/tags/0.5.3.post17.tar.gz",
+              "archiveFileName": "adafruit-nrfutil-0.5.3.post17-source.tar.gz",
+              "checksum": "SHA-256:ce985099b797a8739dc59eb573c9c2d29d74af8a2126bdc3f166fd6844b5d701",
+              "size": "390496"
+            },
+            {
+              "host": "arm64-apple-darwin",
+              "url": "https://github.com/adafruit/Adafruit_nRF52_nrfutil/archive/refs/tags/0.5.3.post17.tar.gz",
+              "archiveFileName": "adafruit-nrfutil-0.5.3.post17-source.tar.gz",
+              "checksum": "SHA-256:ce985099b797a8739dc59eb573c9c2d29d74af8a2126bdc3f166fd6844b5d701",
+              "size": "390496"
             }
           ]
         }
