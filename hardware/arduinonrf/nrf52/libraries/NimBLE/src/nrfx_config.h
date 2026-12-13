@@ -2,8 +2,12 @@
 #ifndef NRFX_CONFIG_H__
 #define NRFX_CONFIG_H__
 
-#ifndef NRF52840_XXAA
+#if !defined(NRF52833_XXAA) && !defined(NRF52840_XXAA)
+#if defined(ARDUINO_NRF52_DEVBOARD_833)
+#define NRF52833_XXAA 1
+#else
 #define NRF52840_XXAA 1
+#endif
 #endif
 
 #ifndef NRF52_SERIES
