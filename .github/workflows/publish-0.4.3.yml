@@ -1,0 +1,56 @@
+name: Publish ArduinoNRF 0.4.3
+on:
+  push:
+    branches: [release/arduino-nrf-0.4.3]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'dunknowcoding/ArduinoNRF'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 411995a7956933425c95962649eea52a60f401ee
+          persist-credentials: false
+      - name: Rebuild and verify the tested Boards Manager package
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import hashlib, zipfile, subprocess
+          base=Path('hardware/arduinonrf/nrf52')
+          out=Path('arduinonrf-0.4.3.zip')
+          paths=subprocess.check_output(['git','ls-files','-z','--',str(base)]).decode().strip('\0').split('\0')
+          assert len(paths)==1459
+          with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
+           for p in sorted(paths):
+            rel=Path(p).relative_to(base)
+            dest=zipfile.ZipInfo('nrf52/'+str(rel),(2026,12,12,12,0,0))
+            dest.external_attr=0o100644<<16
+            dest.compress_type=zipfile.ZIP_DEFLATED
+            z.writestr(dest,Path(p).read_bytes())
+          with zipfile.ZipFile(out) as z:
+           assert z.testzip() is None
+           assert b'version=0.4.3\n' in z.read('nrf52/platform.txt')
+           for name in ['common','errata','utils','utils_internal']:
+            assert len(z.read('nrf52/libraries/NimBLE/src/drivers/nrfx_'+name+'.h'))>1000
+          print(out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest())
+          PYTHON
+          echo '239659ff94954a967b0716db757db9b91f737546d904e0c24924dae1877ddca3  arduinonrf-0.4.3.zip' | sha256sum --check
+      - name: Publish the verified package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'NOTES'
+          ArduinoNRF 0.4.3 fixes the NimBLE compilation failure reported in #4.
+
+          - Restores the four Nordic nrfx headers needed by the shared NimBLE controller and protects them from the repository ignore rule.
+          - Selects the nRF52833 device headers for the generic nRF52833 board.
+          - Supports Boards Manager installation on Linux and macOS with the upstream Adafruit nrfutil source archive. Serial DFU still requires adafruit-nrfutil on PATH on those hosts. The Windows upload tool is unchanged.
+
+          The packaged core was tested with Arduino CLI on Linux. NimBLESmoke, BLESend and BLEReceive compiled and linked for all ten board definitions. No hardware or radio tests were performed for this release.
+          NOTES
+          gh release create v0.4.3 arduinonrf-0.4.3.zip --target 411995a7956933425c95962649eea52a60f401ee --title 'ArduinoNRF 0.4.3' --notes-file release-notes.md
