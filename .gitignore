@@ -11,6 +11,10 @@
 build/
 _work/
 drivers/
+# NimBLE vendors the common headers from Nordic nrfx v4.3.0 (0883a272).
+!/hardware/arduinonrf/nrf52/libraries/NimBLE/src/drivers/
+/hardware/arduinonrf/nrf52/libraries/NimBLE/src/drivers/*
+!/hardware/arduinonrf/nrf52/libraries/NimBLE/src/drivers/nrfx_*.h
 # Ad-hoc NimBLE bring-up build dirs (.build-nimble-host-*, -controller-*, etc.)
 .build*/
 
